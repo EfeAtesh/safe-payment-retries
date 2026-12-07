@@ -1,13 +1,13 @@
-# Worker çökünce çift ödeme nasıl önlenir?
+# Preventing Duplicate Charges After a Worker Crash
 
-Sahte ödeme sağlayıcısı aynı idempotency anahtarıyla gelen tekrarları tek tahsilat olarak tutar. Worker yanıtı aldıktan sonra yerel kaydı yazmadan çöker. Tekrar aynı anahtarla yapılır. Sağlayıcının ve yerel tablonun ayrı veritabanı dosyaları vardır. Gerçek para çekilmez.
+A fake payment provider treats retries with the same idempotency key as a single charge. The worker crashes after receiving the provider's response but before writing the local record. The retry uses the same key. The provider and local table use separate database files. No real money is charged.
 
-## Çalıştırma
+## Run
 
-Node.js 24 veya üstü yeterli. Harici paket kurulumu gerekmez.
+Node.js 24 or later is sufficient. No external packages are required.
 
 ```bash
 npm start
 ```
 
-Otomatik doğrulama için `npm test` çalıştır.
+Run `npm test` for automated verification.
